@@ -1,0 +1,209 @@
+.clicon-footer {
+  background-color: #191c1f;
+  color: #77878f;
+  font-family: sans-serif;
+  padding: 60px 0 30px 0;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20px;
+  flex-wrap: wrap;
+}
+
+.footer-info-col {
+  width: 250px;
+  margin-bottom: 30px;
+}
+
+.footer-logo-wrap {
+  margin-bottom: 20px;
+}
+
+.footer-logo-img {
+  height: 40px;
+  display: block;
+}
+
+.support-label {
+  font-size: 13px;
+  color: #adb5bd;
+  margin-bottom: 4px;
+}
+
+.support-phone {
+  font-size: 18px;
+  color: #ffffff;
+  font-weight: bold;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+}
+
+.phone-icon {
+  margin-right: 8px;
+  font-size: 14px;
+}
+
+.support-address {
+  font-size: 14px;
+  line-height: 20px;
+  color: #adb5bd;
+  margin-bottom: 8px;
+}
+
+.support-email {
+  font-size: 14px;
+  color: #ffffff;
+}
+
+.footer-links-col {
+  margin-bottom: 30px;
+}
+
+.footer-col-title {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 500;
+  margin-top: 0;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.footer-links-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 14px;
+  line-height: 30px;
+}
+
+.active-category-item {
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  line-height: 20px;
+  margin-bottom: 8px;
+}
+
+.icoo {
+  color: #ebc80c;
+  font-size: x-large;
+}
+
+.browse-all-btn {
+  color: #ebc80c;
+  display: flex;
+  align-items: center;
+  margin-top: 5px;
+}
+
+.arrow-icon {
+  margin-left: 5px;
+  font-size: 18px;
+}
+
+.footer-apps-col {
+  width: 180px;
+  margin-bottom: 30px;
+}
+
+.app-download-btn {
+  background-color: #24282c;
+  padding: 10px 16px;
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.app-icon {
+  color: #ffffff;
+  font-size: 24px;
+  margin-right: 12px;
+}
+
+.app-btn-sub {
+  font-size: 9px;
+  text-transform: uppercase;
+  color: #adb5bd;
+}
+
+.app-btn-title {
+  font-size: 14px;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.footer-tags-col {
+  max-width: 350px;
+  margin-bottom: 30px;
+}
+
+.tags-container {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.footer-tag {
+  border: 1px solid #30363c;
+  color: #ffffff;
+  padding: 6px 12px;
+  margin-right: 8px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  border-radius: 2px;
+}
+
+
+.footer-copyright {
+  border-top: 1px solid #30363c;
+  margin-top: 40px;
+  padding: 24px 0 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: #77878f;
+}
+
+@media (max-width: 992px) {
+  .footer-container {
+    gap: 20px;
+  }
+  .footer-info-col,
+  .footer-links-col,
+  .footer-apps-col,
+  .footer-tags-col {
+    width: 45%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .clicon-footer {
+    padding: 40px 0 20px 0;
+  }
+  .footer-info-col,
+  .footer-links-col,
+  .footer-apps-col,
+  .footer-tags-col {
+    width: 100%;
+    margin-bottom: 24px;
+  }
+}
+
+@media (max-width: 350px) {
+  .footer-container {
+    padding: 0 10px;
+  }
+  .support-phone {
+    font-size: 16px;
+  }
+  .footer-tag {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+}

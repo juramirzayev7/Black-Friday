@@ -1,0 +1,165 @@
+.promo-wrapper {
+  display: flex;
+  gap: 24px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 60px auto;
+}
+
+.promo-item-box {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 44px;
+  border-radius: 4px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.bg-light {
+  background-color: #f2f3f5;
+}
+
+.bg-dark {
+  background-color: #191c1f;
+}
+
+.promo-text-side {
+  flex: 1;
+  max-width: 55%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.promo-image-side {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 200px;
+}
+
+.p-img-large {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.p-badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 2px;
+  margin-bottom: 16px;
+  letter-spacing: 0.5px;
+}
+
+.badge-blue-text {
+  background-color: #3f8cff;
+  color: white;
+}
+
+.badge-yellow-text {
+  background-color: #f5c451;
+  color: #191c1f;
+}
+
+.p-main-title {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.25;
+  margin: 0 0 12px 0;
+}
+
+.text-dark {
+  color: #191c1f;
+}
+
+.text-light {
+  color: #ffffff;
+}
+
+.p-sub-desc {
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 0 0 24px 0;
+}
+
+.text-gray {
+  color: #5f6368;
+}
+
+.text-light-gray {
+  color: #adb5bd;
+}
+
+.p-shop-btn {
+  background-color: #fa8231;
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+@media (max-width: 1200px) {
+  .promo-wrapper {
+    padding: 0 16px;
+    margin: 40px auto;
+  }
+}
+
+@media (max-width: 992px) {
+  .promo-wrapper {
+    flex-direction: column;
+  }
+  .promo-item-box {
+    padding: 32px;
+  }
+}
+
+@media (max-width: 576px) {
+  .promo-item-box {
+    flex-direction: column;
+    padding: 24px 16px;
+    text-align: center;
+    gap: 20px;
+  }
+  .promo-text-side {
+    max-width: 100%;
+    align-items: center;
+  }
+  .p-main-title {
+    font-size: 22px;
+  }
+  .promo-image-side {
+    height: 160px;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 350px) {
+  .promo-wrapper {
+    padding: 0 8px;
+    margin: 24px auto;
+  }
+  .promo-item-box {
+    padding: 16px 10px;
+  }
+  .p-main-title {
+    font-size: 19px;
+  }
+  .p-shop-btn {
+    padding: 10px 18px;
+    font-size: 12px;
+    width: 100%;
+    justify-content: center;
+  }
+}

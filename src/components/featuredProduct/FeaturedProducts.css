@@ -1,0 +1,280 @@
+.featured-section {
+  display: flex;
+  gap: 24px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  margin-top: 50px;
+}
+
+.left-promo-banner {
+  flex: 1;
+  max-width: 24%;
+  background-color: #f3de6d;
+  padding-top: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.promo-subtitle {
+  font-size: 12px;
+  font-weight: 600;
+  color: #a04040;
+  margin: 0 0 12px 0;
+  letter-spacing: 0.5px;
+}
+
+.promo-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: #1a1a1a;
+  margin: 0 0 8px 0;
+}
+
+.promo-desc {
+  font-size: 14px;
+  color: #444444;
+  margin: 0 0 24px 0;
+}
+
+.promo-timer-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 24px;
+}
+
+.timer-label {
+  font-size: 13px;
+  color: #555555;
+}
+
+.timer-badge {
+  background-color: #ffffff;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1a1a1a;
+  border-radius: 2px;
+}
+
+.promo-shop-btn {
+  background-color: #fa8231;
+  color: white;
+  border: none;
+  padding: 12px 32px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  margin-bottom: 24px;
+}
+
+.promo-img-box {
+  width: 100%;
+  margin-top: auto;
+}
+
+.promo-img {
+  width: 100%;
+  object-fit: contain;
+}
+
+.right-products-box {
+  flex: 3;
+  display: flex;
+  flex-direction: column;
+}
+
+.products-menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 8px 0;
+}
+
+.section-main-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.menu-links-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.menu-link {
+  text-decoration: none;
+  color: #777777;
+  font-size: 14px;
+  font-weight: 500;
+  padding-bottom: 4px;
+}
+
+.menu-browse-all {
+  text-decoration: none;
+  color: #fa8231;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 8px;
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  background-color: #ffffff;
+}
+
+.border-right {
+  border-right: 1px solid #e5e7eb;
+}
+
+.border-bottom {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.feat-card {
+  padding: 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.feat-img-box {
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  width: 100%;
+}
+
+.feat-img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.feat-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.feat-stars {
+  color: #fa8231;
+  display: flex;
+  font-size: 13px;
+}
+
+.feat-count {
+  font-size: 12px;
+  color: #999999;
+}
+
+.feat-name {
+  font-size: 13px;
+  font-weight: 400;
+  color: #444444;
+  line-height: 1.4;
+  margin: 0 0 12px 0;
+  flex-grow: 1;
+}
+
+.feat-price-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.feat-old-price {
+  text-decoration: line-through;
+  color: #999999;
+  font-size: 13px;
+}
+
+.feat-price {
+  color: #2b5bc4;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+@media (max-width: 1200px) {
+  .featured-section {
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 992px) {
+  .featured-section {
+    flex-direction: column;
+  }
+  .left-promo-banner {
+    max-width: 100%;
+  }
+  .featured-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .products-menu-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .menu-links-row {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 576px) {
+  .featured-grid {
+    grid-template-columns: 1fr;
+  }
+  .featured-section {
+    padding: 0 10px;
+    margin-top: 30px;
+  }
+  .promo-title {
+    font-size: 26px;
+  }
+  .section-main-title {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 350px) {
+  .promo-title {
+    font-size: 22px;
+  }
+  .promo-shop-btn {
+    padding: 10px 20px;
+    width: 100%;
+    justify-content: center;
+  }
+  .feat-name {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,150 @@
+.shop-catalog-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  background-color: #ffffff;
+}
+
+.shop-catalog-layout {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.shop-catalog-item {
+  width: 21%;
+  min-width: 260px;
+  background-color: #ffffff;
+  margin-bottom: 50px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.shop-catalog-media {
+  width: 100%;
+  height: 320px;
+  background-color: #f2f2f2;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.shop-catalog-pic {
+  max-width: 85%;
+  max-height: 85%;
+  object-fit: contain;
+}
+
+.shop-catalog-details {
+  padding: 15px 0 0 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.shop-catalog-name {
+  font-size: 16px;
+  color: #1a1a1a;
+  font-weight: 600;
+  line-height: 22px;
+  margin: 0 0 8px 0;
+}
+
+.shop-catalog-review {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.shop-catalog-stars {
+  color: #ffb400;
+  font-size: 16px;
+  letter-spacing: 2px;
+  margin-right: 6px;
+}
+
+.shop-catalog-count {
+  font-size: 12px;
+  color: #8c8c8c;
+}
+
+.shop-catalog-action-btn {
+  width: 100%;
+  background-color: #1a1c1e;
+  color: #ffffff;
+  border: none;
+  padding: 12px 0;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 4px;
+  cursor: pointer;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+@media (max-width: 1200px) {
+  .shop-catalog-item {
+    width: 30%;
+  }
+}
+
+@media (max-width: 992px) {
+  .shop-catalog-layout {
+    justify-content: center;
+    gap: 20px;
+  }
+  .shop-catalog-item {
+    width: 45%;
+    min-width: 220px;
+    margin-bottom: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .shop-catalog-section {
+    padding: 30px 16px;
+  }
+  .shop-catalog-item {
+    width: 100%;
+    max-width: 350px;
+    min-width: unset;
+    margin-bottom: 24px;
+  }
+  .shop-catalog-media {
+    height: 280px;
+  }
+}
+
+@media (max-width: 576px) {
+  .shop-catalog-section {
+    padding: 20px 12px;
+  }
+  .shop-catalog-media {
+    height: 240px;
+  }
+}
+
+@media (max-width: 350px) {
+  .shop-catalog-section {
+    padding: 16px 8px;
+  }
+  .shop-catalog-item {
+    width: 100%;
+    min-width: unset;
+    margin-bottom: 20px;
+  }
+  .shop-catalog-media {
+    height: 200px;
+    border-radius: 8px;
+  }
+  .shop-catalog-name {
+    font-size: 14px;
+    line-height: 18px;
+  }
+  .shop-catalog-action-btn {
+    padding: 10px 0;
+    font-size: 12px;
+  }
+}

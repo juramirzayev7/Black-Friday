@@ -1,0 +1,208 @@
+.ban-wr {
+  display: flex;
+  gap: 24px;
+  width: 100%;
+  padding: 20px 40px;
+}
+
+.ban-left {
+  flex: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #f3f4f6;
+  padding: 40px;
+  border-radius: 4px;
+  position: relative;
+}
+
+.ban-left .ban-left-div {
+  max-width: 50%;
+}
+
+.ban-right {
+  flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ban-right-up,
+.ban-right-down {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px;
+  border-radius: 4px;
+}
+
+.ban-right-up {
+  background-color: #1a1a1a;
+  color: #ffffff;
+}
+
+.ban-right-down {
+  background-color: #f3f4f6;
+  color: #1a1a1a;
+}
+
+.ban-left p:first-child {
+  color: #2b5bc4;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin: 0 0 12px 0;
+}
+
+.ban-right-up p:first-child {
+  color: #f5a623;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 0 12px 0;
+}
+
+.ban-left h2 {
+  font-size: 42px;
+  font-weight: 700;
+  margin: 0 0 16px 0;
+  color: #1a1a1a;
+}
+
+.ban-right-up h3,
+.ban-right-down h3 {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0 0 16px 0;
+  line-height: 1.2;
+}
+
+.nmadir-p {
+  font-size: 15px;
+  color: #555555;
+  line-height: 1.5;
+  margin: 0 0 24px 0;
+}
+
+.ban-right-down p {
+  font-size: 18px;
+  color: #2b5bc4;
+  font-weight: 600;
+  margin: 0 0 16px 0;
+}
+
+.shop-btn1 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #e28743;
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+}
+
+.shop-icon {
+  font-size: 14px;
+}
+
+.ban-left img {
+  max-height: 280px;
+  object-fit: contain;
+}
+
+.ban-right-up img,
+.ban-right-down img {
+  max-height: 140px;
+  object-fit: contain;
+}
+
+@media (max-width: 992px) {
+  .ban-wr {
+    flex-direction: column;
+    padding: 20px;
+  }
+  .ban-left::after {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .ban-left {
+    flex-direction: column;
+    padding: 24px;
+    text-align: center;
+    gap: 20px;
+  }
+  .ban-left .ban-left-div {
+    max-width: 100%;
+  }
+  .ban-left h2 {
+    font-size: 32px;
+  }
+  .ban-left img {
+    max-height: 200px;
+    width: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .ban-wr {
+    padding: 12px 10px;
+    gap: 16px;
+  }
+  .ban-left {
+    padding: 20px 14px;
+  }
+  .ban-left h2 {
+    font-size: 26px;
+  }
+  .nmadir-p {
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+  .shop-btn1 {
+    padding: 10px 20px;
+    font-size: 13px;
+    width: 100%;
+    justify-content: center;
+  }
+  .ban-right-up,
+  .ban-right-down {
+    padding: 16px 14px;
+    flex-direction: column;
+    text-align: center;
+    gap: 14px;
+  }
+  .ban-right-up h3,
+  .ban-right-down h3 {
+    font-size: 20px;
+  }
+  .ban-right-up img,
+  .ban-right-down img {
+    max-height: 120px;
+  }
+}
+
+@media (max-width: 350px) {
+  .ban-left h2 {
+    font-size: 22px;
+  }
+  .ban-right-up h3,
+  .ban-right-down h3 {
+    font-size: 17px;
+  }
+  .ban-left img {
+    max-height: 160px;
+  }
+  .ban-right-up img,
+  .ban-right-down img {
+    max-height: 100px;
+  }
+}

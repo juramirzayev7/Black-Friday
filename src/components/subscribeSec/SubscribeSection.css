@@ -1,0 +1,130 @@
+.subscribe-container {
+  background-color: #1b6392;
+  padding: 60px 20px;
+  text-align: center;
+  margin-top: 50px;
+}
+
+.subscribe-title {
+  color: #ffffff;
+  font-size: 32px;
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-weight: normal;
+}
+
+.subscribe-desc {
+  color: #b0c4de;
+  font-size: 15px;
+  max-width: 600px;
+  margin: 0 auto 35px auto;
+  line-height: 1.6;
+}
+
+.subscribe-form-box {
+  background-color: #ffffff;
+  display: flex;
+  max-width: 650px;
+  margin: 0 auto 50px auto;
+  padding: 6px;
+  border-radius: 4px;
+}
+
+.subscribe-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 12px 15px;
+  font-size: 16px;
+  color: #333333;
+}
+
+.subscribe-btn {
+  background-color: #e67e22;
+  color: #ffffff;
+  border: none;
+  padding: 0 25px;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.brands-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 45px;
+  max-width: 800px;
+  margin: 0 auto;
+  border-top: 1px solid #5373b4;
+  padding-top: 30px;
+}
+
+.brand-google {
+  color: white;
+  font-size: 22px;
+  font-family: "Product Sans", Arial, sans-serif;
+}
+
+.brand-philips {
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.brand-toshiba {
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 768px) {
+  .subscribe-container {
+    padding: 40px 16px;
+  }
+  .subscribe-title {
+    font-size: 26px;
+  }
+  .brands-row {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .subscribe-form-box {
+    flex-direction: column;
+    background-color: transparent;
+    padding: 0;
+    gap: 10px;
+  }
+  .subscribe-input {
+    border-radius: 4px;
+    background-color: white;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .subscribe-btn {
+    padding: 12px;
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+@media (max-width: 350px) {
+  .subscribe-container {
+    padding: 30px 10px;
+  }
+  .subscribe-title {
+    font-size: 20px;
+  }
+  .subscribe-desc {
+    font-size: 13px;
+  }
+}

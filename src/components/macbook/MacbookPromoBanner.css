@@ -1,0 +1,146 @@
+.mac-banner-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: #f7e6d7;
+  padding: 48px 64px;
+  border-radius: 4px;
+  margin-bottom: 50px;
+}
+
+.mac-text-side {
+  flex: 1;
+  max-width: 40%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.mac-badge {
+  background-color: #2da5f3;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 2px;
+  margin-bottom: 20px;
+  letter-spacing: 0.5px;
+}
+
+.mac-title {
+  font-size: 44px;
+  font-weight: 700;
+  color: #191c1f;
+  margin: 0 0 16px 0;
+}
+
+.mac-description {
+  font-weight: 400;
+  font-style: Regular;
+  font-size: 24px;
+  line-height: 32px;
+  letter-spacing: 0%;
+}
+
+.mac-shop-btn {
+  margin-top: 20px;
+  background-color: #fa8231;
+  color: #ffffff;
+  border: none;
+  padding: 14px 32px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.mac-image-side {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 300px;
+}
+
+.mac-img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 1200px) {
+  .mac-banner-container {
+    margin-left: 16px;
+    margin-right: 16px;
+    width: auto;
+  }
+}
+
+@media (max-width: 992px) {
+  .mac-banner-container {
+    flex-direction: column;
+    padding: 32px;
+    text-align: center;
+  }
+
+  .mac-text-side {
+    max-width: 100%;
+    align-items: center;
+    margin-bottom: 32px;
+  }
+
+  .mac-description {
+    max-width: 100%;
+  }
+
+  .mac-image-side {
+    width: 100%;
+    justify-content: center;
+    height: 220px;
+  }
+}
+
+@media (max-width: 576px) {
+  .mac-banner-container {
+    padding: 24px 16px;
+  }
+  .mac-title {
+    font-size: 28px;
+  }
+  .mac-description {
+    font-size: 18px;
+    line-height: 24px;
+  }
+  .mac-image-side {
+    height: 180px;
+  }
+}
+
+@media (max-width: 350px) {
+  .mac-banner-container {
+    padding: 16px 10px;
+    margin-left: 8px;
+    margin-right: 8px;
+  }
+  .mac-title {
+    font-size: 22px;
+  }
+  .mac-description {
+    font-size: 15px;
+    line-height: 20px;
+  }
+  .mac-shop-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 10px 16px;
+  }
+  .mac-image-side {
+    height: 140px;
+  }
+}
