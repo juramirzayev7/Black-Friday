@@ -5,6 +5,30 @@
   background-color: #ffffff;
 }
 
+.shop-catalog-heading h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1a1a1a;
+  text-transform: capitalize;
+  margin: 0 0 24px 0;
+}
+
+.shop-catalog-empty {
+  font-size: 15px;
+  color: #999;
+  margin: 0 0 24px 0;
+}
+
+.shop-catalog-empty-link {
+  color: #1b6392;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.shop-catalog-empty-link:hover {
+  text-decoration: underline;
+}
+
 .shop-catalog-layout {
   display: flex;
   flex-wrap: wrap;
@@ -71,7 +95,7 @@
 }
 
 .shop-catalog-action-btn {
-  width: 100%;
+  flex: 1;
   background-color: #1a1c1e;
   color: #ffffff;
   border: none;
@@ -82,6 +106,38 @@
   cursor: pointer;
   text-align: center;
   box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.shop-catalog-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.shop-catalog-like-btn {
+  flex: 1;
+  background-color: #fff;
+  color: #e74c3c;
+  border: 1px solid #e74c3c;
+  padding: 12px 0;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 4px;
+  cursor: pointer;
+  text-align: center;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.shop-catalog-like-btn:hover {
+  background-color: #e74c3c;
+  color: #fff;
 }
 
 @media (max-width: 1200px) {

@@ -1,4 +1,5 @@
 import { FiArrowRight } from "react-icons/fi";
+import { Link } from "react-router-dom";
 import redmi from "../../assets/Image (31).svg";
 import home from "../../assets/image 6.svg";
 import "./DualPromoBanners.css";
@@ -13,9 +14,9 @@ const DualPromoBanners = () => {
           <p className="p-sub-desc text-gray">
             Jam-packed with innovation, HomePod mini delivers unexpectedly.
           </p>
-          <button className="p-shop-btn">
+          <Link to="/shop" className="p-shop-btn">
             SHOP NOW <FiArrowRight />
-          </button>
+          </Link>
         </div>
         <div className="promo-image-side">
           <img src={home} alt="Apple Homepod Mini" className="p-img-large" />
@@ -30,9 +31,9 @@ const DualPromoBanners = () => {
           <p className="p-sub-desc text-light-gray">
             *Data provided by internal laboratories. Industry measurment.
           </p>
-          <button className="p-shop-btn">
+          <Link to="/shop" className="p-shop-btn">
             SHOP NOW <FiArrowRight />
-          </button>
+          </Link>
         </div>
         <div className="promo-image-side">
           <img src={redmi} alt="Xiaomi Mi 11 Ultra" className="p-img-large" />

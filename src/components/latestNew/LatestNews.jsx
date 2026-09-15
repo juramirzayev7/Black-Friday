@@ -1,5 +1,6 @@
 import { FaRegCalendarAlt, FaRegCommentDots, FaUser } from "react-icons/fa";
 import { FaArrowRightLong } from "react-icons/fa6";
+import { Link } from "react-router-dom";
 import ph from "../../assets/ph.svg";
 import prots from "../../assets/prots.svg";
 import soat from "../../assets/soat.svg";
@@ -33,9 +34,9 @@ export default function LatestNews() {
               Maecenas scelerisque, arcu quis tempus egestas, ligula diam
               molestie lectus, tincidunt malesuada arcu metus posuere metus.
             </p>
-            <button className="read-more-btn">
+            <Link to="/blog" className="read-more-btn">
               READ MORE <FaArrowRightLong />
-            </button>
+            </Link>
           </div>
         </div>
         <div className="news-card">
@@ -59,9 +60,9 @@ export default function LatestNews() {
               Mauris scelerisque odio id rutrum volutpat. Pellentesque urna
               odio, vulputate at tortor vitae, hendrerit blandit lorem.
             </p>
-            <button className="read-more-btn">
+            <Link to="/blog" className="read-more-btn">
               READ MORE <FaArrowRightLong />
-            </button>
+            </Link>
           </div>
         </div>
         <div className="news-card">
@@ -85,9 +86,9 @@ export default function LatestNews() {
               Pellentesque vestibulum lorem vel gravida aliquam. Morbi porta,
               odio id suscipit mattis, risus augue condimentum purus.
             </p>
-            <button className="read-more-btn">
+            <Link to="/blog" className="read-more-btn">
               READ MORE <FaArrowRightLong />
-            </button>
+            </Link>
           </div>
         </div>
       </div>

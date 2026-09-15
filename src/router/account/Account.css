@@ -1,0 +1,277 @@
+.account-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+  min-height: 60vh;
+}
+
+.account-card {
+  max-width: 460px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 36px;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+}
+
+.account-tabs {
+  display: flex;
+  gap: 8px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 6px;
+  margin-bottom: 24px;
+}
+
+.account-tab {
+  flex: 1;
+  padding: 10px;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #888;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.account-tab.active {
+  background: #1b6392;
+  color: #fff;
+}
+
+.account-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 6px 0;
+}
+
+.account-subtitle {
+  font-size: 14px;
+  color: #999;
+  margin: 0 0 24px 0;
+}
+
+.account-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.account-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.account-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+}
+
+.account-input-wrap {
+  position: relative;
+}
+
+.account-input-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #999;
+  font-size: 16px;
+}
+
+.account-input {
+  width: 100%;
+  padding: 12px 40px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #333;
+  box-sizing: border-box;
+}
+
+.account-input:focus {
+  outline: none;
+  border-color: #1b6392;
+}
+
+.account-password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #999;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.account-remember-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.account-remember {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #555;
+  cursor: pointer;
+}
+
+.account-forgot {
+  color: #1b6392;
+  text-decoration: none;
+}
+
+.account-submit-btn {
+  background: #4c63d2;
+  color: #fff;
+  border: none;
+  padding: 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.account-submit-btn:hover {
+  background: #3c4fb0;
+}
+
+.account-divider {
+  text-align: center;
+  margin: 24px 0 16px;
+  position: relative;
+  font-size: 12px;
+  color: #999;
+}
+
+.account-divider::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: #e5e7eb;
+  z-index: 0;
+}
+
+.account-divider span {
+  background: #fff;
+  padding: 0 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.account-social-row {
+  display: flex;
+  gap: 12px;
+}
+
+.account-social-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.account-social-btn:hover {
+  background: #f8f9fa;
+}
+
+/* Success screens */
+.account-box {
+  max-width: 460px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 48px 36px;
+  text-align: center;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+}
+
+.account-success-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #edf7f2;
+  color: #27ae60;
+  font-size: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+
+.account-success-icon.green {
+  color: #1b6392;
+  background: #e8f1f7;
+}
+
+.account-box h1 {
+  font-size: 24px;
+  color: #1a1a1a;
+  margin: 0 0 8px 0;
+}
+
+.account-box p {
+  font-size: 15px;
+  color: #666;
+  margin: 0 0 24px 0;
+}
+
+.account-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.account-btn-link {
+  padding: 12px 24px;
+  border: 1px solid #1b6392;
+  border-radius: 6px;
+  color: #1b6392;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.account-btn-link.primary {
+  background: #1b6392;
+  color: #fff;
+}
+
+.account-btn-link:hover {
+  opacity: 0.85;
+}
+
+@media (max-width: 480px) {
+  .account-card {
+    padding: 24px 20px;
+  }
+  .account-actions {
+    flex-direction: column;
+  }
+}

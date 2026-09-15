@@ -1,9 +1,18 @@
 import { BiRightArrowAlt } from "react-icons/bi";
 import { FaApple, FaGooglePlay, FaPhoneAlt } from "react-icons/fa";
 import { GoHorizontalRule } from "react-icons/go";
+import { Link } from "react-router-dom";
 import logo from "../../assets/Logo (3).svg";
 
 import "./Footer.css";
+
+const topCategories = [
+  "Computer & Laptop",
+  "SmartPhone",
+  "Headphone",
+  "Camera & Photo",
+  "TV & Homes",
+];
 
 function Footer() {
   return (
@@ -28,16 +37,23 @@ function Footer() {
         <div className="footer-links-col">
           <h4 className="footer-col-title">Top Category</h4>
           <ul className="footer-links-list">
-            <li>Computer & Laptop</li>
-            <li>SmartPhone</li>
-            <li>Headphone</li>
+            {topCategories.map((cat) => (
+              <li key={cat}>
+                <Link
+                  to={`/products?category=${encodeURIComponent(cat)}`}
+                  className="footer-link"
+                >
+                  {cat}
+                </Link>
+              </li>
+            ))}
             <li className="active-category-item">
               <GoHorizontalRule className="icoo" /> Accessories
             </li>
-            <li>Camera & Photo</li>
-            <li>TV & Homes</li>
             <li className="browse-all-btn">
-              Browse All Product <BiRightArrowAlt className="arrow-icon" />
+              <Link to="/shop" className="footer-link">
+                Browse All Product <BiRightArrowAlt className="arrow-icon" />
+              </Link>
             </li>
           </ul>
         </div>
@@ -45,52 +61,100 @@ function Footer() {
         <div className="footer-links-col">
           <h4 className="footer-col-title">Quick Links</h4>
           <ul className="footer-links-list">
-            <li>Shop Product</li>
-            <li>Shoping Cart</li>
-            <li>Wishlist</li>
-            <li>Compare</li>
-            <li>Track Order</li>
-            <li>Customer Help</li>
-            <li>About Us</li>
+            <li>
+              <Link to="/shop" className="footer-link">
+                Shop Product
+              </Link>
+            </li>
+            <li>
+              <Link to="/cart" className="footer-link">
+                Shoping Cart
+              </Link>
+            </li>
+            <li>
+              <Link to="/like" className="footer-link">
+                Wishlist
+              </Link>
+            </li>
+            <li>
+              <Link to="/compare" className="footer-link">
+                Compare
+              </Link>
+            </li>
+            <li>
+              <Link to="/help" className="footer-link">
+                Track Order
+              </Link>
+            </li>
+            <li>
+              <Link to="/help" className="footer-link">
+                Customer Help
+              </Link>
+            </li>
+            <li>
+              <Link to="/help" className="footer-link">
+                About Us
+              </Link>
+            </li>
           </ul>
         </div>
 
         <div className="footer-apps-col">
           <h4 className="footer-col-title">Download App</h4>
 
-          <div className="app-download-btn">
+          <a
+            href="https://play.google.com"
+            target="_blank"
+            rel="noreferrer"
+            className="app-download-btn"
+          >
             <FaGooglePlay className="app-icon" />
             <div>
               <div className="app-btn-sub">Get it now</div>
               <div className="app-btn-title">Google Play</div>
             </div>
-          </div>
+          </a>
 
-          <div className="app-download-btn">
+          <a
+            href="https://www.apple.com/app-store/"
+            target="_blank"
+            rel="noreferrer"
+            className="app-download-btn"
+          >
             <FaApple className="app-icon" />
             <div>
               <div className="app-btn-sub">Get it now</div>
               <div className="app-btn-title">App Store</div>
             </div>
-          </div>
+          </a>
         </div>
 
         <div className="footer-tags-col">
           <h4 className="footer-col-title">Popular Tag</h4>
           <div className="tags-container">
-            <span className="footer-tag">Game</span>
-            <span className="footer-tag">iPhone</span>
-            <span className="footer-tag">TV</span>
-            <span className="footer-tag">Asus Laptops</span>
-            <span className="footer-tag">Macbook</span>
-            <span className="footer-tag">SSD</span>
-            <span className="footer-tag">Graphics Card</span>
-            <span className="footer-tag">Power Bank</span>
-            <span className="footer-tag">Smart TV</span>
-            <span className="footer-tag">Speaker</span>
-            <span className="footer-tag">Tablet</span>
-            <span className="footer-tag">Microwave</span>
-            <span className="footer-tag">Samsung</span>
+            {[
+              "Game",
+              "iPhone",
+              "TV",
+              "Asus Laptops",
+              "Macbook",
+              "SSD",
+              "Graphics Card",
+              "Power Bank",
+              "Smart TV",
+              "Speaker",
+              "Tablet",
+              "Microwave",
+              "Samsung",
+            ].map((tag) => (
+              <Link
+                to={`/products?search=${encodeURIComponent(tag)}`}
+                className="footer-tag"
+                key={tag}
+              >
+                {tag}
+              </Link>
+            ))}
           </div>
         </div>
       </div>

@@ -8,19 +8,32 @@ import {
   FaTwitter,
   FaYoutube,
 } from "react-icons/fa";
-import { FiPhoneCall } from "react-icons/fi";
+import { FiPhoneCall, FiSearch } from "react-icons/fi";
 import { GrPowerCycle } from "react-icons/gr";
 import { IoHeartOutline } from "react-icons/io5";
 import { PiHeadphonesLight, PiShoppingCartSimpleBold } from "react-icons/pi";
 
 import { FaArrowRight } from "react-icons/fa6";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
 import navLogo1 from "../../assets/Black.svg";
 import navlogo from "../../assets/Logo (3).svg";
 
 import "./Navbar.css";
 
-function Navbar() {
+function Navbar({ likeCount = 0, cartCount = 0 }) {
+  const navigate = useNavigate();
+  const [searchText, setSearchText] = useState("");
+  const [language, setLanguage] = useState("Eng");
+  const [currency, setCurrency] = useState("USD");
+
+  const handleSearch = (e) => {
+    if (e.key === "Enter" && searchText.trim()) {
+      navigate(`/products?search=${encodeURIComponent(searchText.trim())}`);
+      setSearchText("");
+    }
+  };
+
   return (
     <div className="navbar">
       <div className="nav-wr">
@@ -36,36 +49,49 @@ function Navbar() {
             Up to <strong>59%</strong> OFF
           </span>
         </div>
-        <button className="shop-btn">
+        <Link to={"/shop"} className="shop-btn">
           SHOP NOW <FaArrowRight className="shop-icon" />
-        </button>
+        </Link>
       </div>
       <div className="info-bar">
         <div className="welcome">Welcome to Clicon online eCommerce store.</div>
         <div className="right-section">
           <span className="follow">Follow us:</span>
           <div className="social-icons">
-            <a href="#" className="social">
+            <a href="https://facebook.com" target="_blank" rel="noreferrer" className="social">
               <FaFacebook />
             </a>
-            <a href="#" className="social">
+            <a href="https://twitter.com" target="_blank" rel="noreferrer" className="social">
               <FaTwitter />
             </a>
-            <a href="#" className="social">
+            <a href="https://pinterest.com" target="_blank" rel="noreferrer" className="social">
               <FaPinterest />
             </a>
-            <a href="#" className="social">
+            <a href="https://instagram.com" target="_blank" rel="noreferrer" className="social">
               <FaInstagram />
             </a>
-            <a href="#" className="social">
+            <a href="https://youtube.com" target="_blank" rel="noreferrer" className="social">
               <FaYoutube />
             </a>
           </div>
-          <select className="selector">
+          <select
+            className="selector"
+            value={language}
+            onChange={(e) => setLanguage(e.target.value)}
+          >
             <option>Eng</option>
+            <option>Esp</option>
+            <option>Fra</option>
+            <option>Deu</option>
           </select>
-          <select className="selector">
+          <select
+            className="selector"
+            value={currency}
+            onChange={(e) => setCurrency(e.target.value)}
+          >
             <option>USD</option>
+            <option>EUR</option>
+            <option>INR</option>
           </select>
         </div>
       </div>
@@ -75,24 +101,34 @@ function Navbar() {
             <img src={navlogo} alt="" />
           </div>
         </div>
-        <input
-          type="text"
-          placeholder="Search for anything..."
-          className="search"
-        />
+        <div className="search-wrap">
+          <FiSearch className="search-icon" />
+          <input
+            type="text"
+            placeholder="Search for anything..."
+            className="search"
+            value={searchText}
+            onChange={(e) => setSearchText(e.target.value)}
+            onKeyDown={handleSearch}
+          />
+        </div>
         <div className="icons">
-          <button className="cart-btn">
+          <button className="cart-btn icon-with-badge">
             <Link to={"/cart"}>
               <PiShoppingCartSimpleBold />
             </Link>
+            {cartCount > 0 && <span className="badge">{cartCount}</span>}
           </button>
-          <button className="icon-btn">
+          <button className="icon-btn icon-with-badge">
             <Link to={"/like"}>
               <IoHeartOutline />
             </Link>
+            {likeCount > 0 && <span className="badge">{likeCount}</span>}
           </button>
           <button className="icon-btn">
-            <AiOutlineUser />
+            <Link to={"/account"}>
+              <AiOutlineUser />
+            </Link>
           </button>
         </div>
       </div>
@@ -111,22 +147,22 @@ function Navbar() {
             </Link>
           </li>
           <li className="nav-item">
-            <a href="#" className="nav-link">
+            <Link to={"/compare"} className="nav-link">
               <GrPowerCycle className="nav-icon" />
               <span>Compare</span>
-            </a>
+            </Link>
           </li>
           <li className="nav-item">
-            <a href="#" className="nav-link">
+            <Link to={"/help"} className="nav-link">
               <PiHeadphonesLight className="nav-icon" />
               <span>Customer Support</span>
-            </a>
+            </Link>
           </li>
           <li className="nav-item">
-            <a href="#" className="nav-link">
+            <Link to={"/help"} className="nav-link">
               <FaQuestionCircle className="nav-icon" />
               <span>Need Help</span>
-            </a>
+            </Link>
           </li>
         </ul>
         <div className="phone-section">

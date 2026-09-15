@@ -1,4 +1,5 @@
 import { FiArrowRight } from "react-icons/fi";
+import { Link } from "react-router-dom";
 import macbook from "../../assets/Image (32).svg";
 import "./MacbookPromoBanner.css";
 
@@ -11,9 +12,9 @@ const MacbookPromoBanner = () => {
         <p className="mac-description">
           Apple M1 Max Chip. 32GB Unified Memory, 1TB SSD Storage
         </p>
-        <button className="mac-shop-btn">
+        <Link to="/shop" className="mac-shop-btn">
           SHOP NOW <FiArrowRight />
-        </button>
+        </Link>
       </div>
       <div className="mac-image-side">
         <img src={macbook} alt="Macbook Pro" className="mac-img" />

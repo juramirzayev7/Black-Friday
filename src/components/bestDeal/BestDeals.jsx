@@ -14,22 +14,24 @@ const BestDeals = ({ addLike, addToCart }) => {
           <span className="ends-text">Deals ends in</span>
           <div className="timer-box">16d : 21h : 57m : 23s</div>
         </div>
-        <a href="#" className="browse-link">
+        <Link to="/products" className="browse-link">
           Browse All Product <FiArrowRight />
-        </a>
+        </Link>
       </div>
       <div className="products-grid">
         <div className="product-card large-card border-right border-bottom">
           <div className="card-overlay">
-            <button className="overlay-btn btn-orange">
+            <button className="overlay-btn btn-orange" onClick={() => addLike({ id: 100, name: "Xbox Series S - 512GB SSD Console", image: ps5, price: "₹442.12", oldPrice: "₹865.99" })}>
               <FiHeart />
             </button>
-            <button className="overlay-btn">
+            <button className="overlay-btn" onClick={() => addToCart({ id: 100, name: "Xbox Series S - 512GB SSD Console", image: ps5, price: "₹442.12", oldPrice: "₹865.99" })}>
               <FiShoppingCart />
             </button>
-            <button className="overlay-btn">
-              <FiEye />
-            </button>
+            <Link to="/product/100">
+              <button className="overlay-btn">
+                <FiEye />
+              </button>
+            </Link>
           </div>
           <div className="large-image-box">
             <img src={ps5} alt="PS5" className="img-large" />
@@ -57,15 +59,17 @@ const BestDeals = ({ addLike, addToCart }) => {
             unparalleled load times, visuals.
           </p>
           <div className="action-row">
-            <button className="action-btn-circle">
+            <button className="action-btn-circle" onClick={() => addLike({ id: 100, name: "Xbox Series S - 512GB SSD Console", image: ps5, price: "₹442.12", oldPrice: "₹865.99" })}>
               <FiHeart />
             </button>
-            <button className="add-to-cart-btn">
+            <button className="add-to-cart-btn" onClick={() => addToCart({ id: 100, name: "Xbox Series S - 512GB SSD Console", image: ps5, price: "₹442.12", oldPrice: "₹865.99" })}>
               <FiShoppingCart /> ADD TO CARD
             </button>
-            <button className="action-btn-circle">
-              <FiEye />
-            </button>
+            <Link to="/product/100">
+              <button className="action-btn-circle">
+                <FiEye />
+              </button>
+            </Link>
           </div>
         </div>
         <div className="small-cards-wrapper">

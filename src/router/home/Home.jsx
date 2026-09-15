@@ -17,10 +17,10 @@ const Home = ({ addLike, addToCart }) => {
       <Features />
       <BestDeals addLike={addLike} addToCart={addToCart} />
       <ShopWithCategories />
-      <FeaturedProducts />
+      <FeaturedProducts addLike={addLike} addToCart={addToCart} />
       <DualPromoBanners />
       <MacbookPromoBanner />
-      <ProductListsGrid />
+      <ProductListsGrid addLike={addLike} addToCart={addToCart} />
       <LatestNews />
       <SubscribeSection />
     </div>

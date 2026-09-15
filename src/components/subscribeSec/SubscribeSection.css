@@ -91,7 +91,14 @@
   .subscribe-title {
     font-size: 26px;
   }
-  .brands-row {
+.subscribe-success {
+  color: #1b6392;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 32px 0;
+}
+
+.brands-row {
     flex-wrap: wrap;
     gap: 20px;
   }

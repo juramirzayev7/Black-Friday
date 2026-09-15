@@ -33,6 +33,16 @@
   justify-content: center;
   background-color: #ffffff;
   box-sizing: border-box;
+  text-decoration: none;
+  transition: box-shadow 0.2s;
+}
+
+.cat-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.cat-card:hover .cat-name {
+  color: #1b6392;
 }
 
 .cat-image-box {

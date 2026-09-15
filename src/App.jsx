@@ -9,6 +9,11 @@ import ProductGrid from "./router/product/ProductGrid";
 import ProductDetail from "./router/productDetail/ProductDetail";
 import Like from './router/like/Like';
 import Cart from './router/cart/Cart';
+import Shop from './router/shop/Shop';
+import Compare from './router/compare/Compare';
+import Help from './router/help/Help';
+import Account from './router/account/Account';
+import Blog from './router/blog/Blog';
 
 function App() {
   const [likedProducts, setLikedProducts] = useState([]);
@@ -22,6 +27,10 @@ function App() {
     );
   };
 
+  const removeFromLike = (productId) => {
+    setLikedProducts((current) => current.filter((item) => item.id !== productId));
+  };
+
   const addToCart = (product) => {
     setCartProducts((current) =>
       current.some((item) => item.id === product.id)
@@ -30,22 +39,31 @@ function App() {
     );
   };
 
+  const removeFromCart = (productId) => {
+    setCartProducts((current) => current.filter((item) => item.id !== productId));
+  };
+
   return (
     <div className="app">
       <div className="container">
         <div className="app-wr">
-          <Navbar />
+          <Navbar likeCount={likedProducts.length} cartCount={cartProducts.length} />
           <Routes>
+            <Route path="/shop" element={<Shop addLike={addLike} addToCart={addToCart} />} />
+            <Route path="/compare" element={<Compare addToCart={addToCart} />} />
+            <Route path="/help" element={<Help />} />
+            <Route path="/account" element={<Account />} />
+            <Route path="/blog" element={<Blog />} />
             <Route path="/category" element={<Categories />} />
-            <Route path="/products" element={<ProductGrid />} />
-            <Route path="/product/:id" element={<ProductDetail />} />
+            <Route path="/products" element={<ProductGrid addLike={addLike} addToCart={addToCart} />} />
+            <Route path="/product/:id" element={<ProductDetail addLike={addLike} addToCart={addToCart} />} />
             <Route
               path="/like"
-              element={<Like likedProducts={likedProducts} />}
+              element={<Like likedProducts={likedProducts} removeFromLike={removeFromLike} />}
             />
             <Route
               path="/cart"
-              element={<Cart cartProducts={cartProducts} />}
+              element={<Cart cartProducts={cartProducts} removeFromCart={removeFromCart} />}
             />
             <Route
               path="/"

@@ -1,4 +1,5 @@
 import { FaArrowRight } from "react-icons/fa6";
+import { Link } from "react-router-dom";
 import komp1 from "../../assets/Image (7).svg";
 import komp3 from "../../assets/image 4.svg";
 import komp2 from "../../assets/image 5.svg";
@@ -16,9 +17,9 @@ const Banner = () => {
               Save up to 50% on select Xbox games. Get 3 months of PC Game Pass
               for ₹2 USD.
             </p>
-            <button className="shop-btn1">
+            <Link to="/shop" className="shop-btn1">
               SHOP NOW <FaArrowRight className="shop-icon" />
-            </button>
+            </Link>
           </div>
           <div className="ban-right-div">
             <img src={komp1} alt="" />
@@ -31,9 +32,9 @@ const Banner = () => {
               {" "}
               <p>Summer Sales</p>
               <h3>New Google Pixel 6 Pro</h3>
-              <button className="shop-btn1">
+              <Link to="/shop" className="shop-btn1">
                 SHOP NOW <FaArrowRight className="shop-icon" />
-              </button>
+              </Link>
             </div>
             <div className="ban-right-div">
               <img src={komp2} alt="" />
@@ -46,9 +47,9 @@ const Banner = () => {
             <div className="ban-right-div">
               <h3>Xiaomi FlipBuds Pro</h3>
               <p>₹299 USD</p>
-              <button className="shop-btn1">
+              <Link to="/shop" className="shop-btn1">
                 SHOP NOW <FaArrowRight className="shop-icon" />
-              </button>
+              </Link>
             </div>
           </div>
         </div>
