@@ -1,29 +1,17 @@
 import { Link } from "react-router-dom";
-
-import { ErrorBox, Loader } from "../../components/common/ui";
-import { useAsync } from "../../hooks/useAsync";
-import { fetchCategoriesWithCounts } from "../../lib/products";
+import { categoriesData } from "../../mock";
 import "./Categories.css";
 
 function Categories() {
-  const { data, loading, error, reload } = useAsync(
-    fetchCategoriesWithCounts,
-    [],
-  );
-
-  const categories = (data ?? []).filter((c) => c.image);
-
   return (
     <div className="categories-wrapper">
       <h1 className="categories-title">All Categories</h1>
-      {loading && <Loader label="Loading categories..." />}
-      {error && <ErrorBox error={error} onRetry={reload} />}
       <div className="categories-grid">
-        {categories.map((category) => (
+        {categoriesData.map((category) => (
           <Link
-            to={`/products?category=${encodeURIComponent(category.slug)}`}
+            to={`/products?category=${encodeURIComponent(category.name)}`}
             className="category-card"
-            key={category.slug}
+            key={category.id}
           >
             <div className="category-image-box">
               <img
@@ -33,7 +21,6 @@ function Categories() {
               />
             </div>
             <span className="category-title">{category.name}</span>
-            <span className="category-count">{category.count} items</span>
           </Link>
         ))}
       </div>

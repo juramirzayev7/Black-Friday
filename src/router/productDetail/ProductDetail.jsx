@@ -10,25 +10,15 @@ import {
 } from "react-icons/fi";
 import { Link, useParams } from "react-router-dom";
 import { useState } from "react";
-
-import { ErrorBox, Loader } from "../../components/common/ui";
-import { useAuth } from "../../context/auth-context";
-import { useCart } from "../../context/cart-context";
-import { useWishlist } from "../../context/wishlist-context";
-import { useAsync } from "../../hooks/useAsync";
-import { fetchProductById } from "../../lib/products";
-import { addReview, fetchReviews } from "../../lib/reviews";
-import { formatPrice } from "../../lib/supabase";
+import { allProducts } from "../../mock";
 import ProductCatalog from "../product/ProductGrid";
 import "./ProductDetail.css";
 
 const tabsList = ["DESCRIPTION", "ADDITIONAL INFORMATION", "SPECIFICATION", "REVIEW"];
 
-function ProductDetail() {
+function ProductDetail({ addLike, addToCart }) {
   const { id } = useParams();
-  const { user, displayName } = useAuth();
-  const { addItem } = useCart();
-  const { toggle, has } = useWishlist();
+  const product = allProducts.find((item) => item.id === parseInt(id));
 
   const [activeTab, setActiveTab] = useState(0);
   const [qty, setQty] = useState(1);
@@ -37,116 +27,64 @@ function ProductDetail() {
   const [memory, setMemory] = useState(0);
   const [storage, setStorage] = useState(0);
 
-  const [reviewRating, setReviewRating] = useState(5);
-  const [reviewText, setReviewText] = useState("");
-  const [reviewState, setReviewState] = useState(null);
-
-  const { data: product, loading, error, reload } = useAsync(
-    () => fetchProductById(id),
-    [id],
-  );
-  const { data: reviews, reload: reloadReviews } = useAsync(
-    () => fetchReviews(id),
-    [id],
-  );
-
-  if (loading) return <Loader label="Loading product..." />;
-  if (error) return <ErrorBox error={error} onRetry={reload} />;
-
   if (!product) {
     return (
       <div className="product-not-found">
         <h1>Product not found</h1>
         <p>The product you are looking for does not exist.</p>
-        <Link to="/shop" className="not-found-btn">
-          Browse Products
-        </Link>
+        <Link to="/shop" className="not-found-btn">Browse Products</Link>
       </div>
     );
   }
-
-  const gallery = product.images.length ? product.images : [product.image];
-  const discountPercent =
-    product.oldPrice > 0
-      ? Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100)
-      : 0;
-
-  const submitReview = async (e) => {
-    e.preventDefault();
-    setReviewState(null);
-    try {
-      await addReview({
-        productId: product.id,
-        userId: user?.id,
-        userName: displayName,
-        rating: reviewRating,
-        comment: reviewText,
-      });
-      setReviewText("");
-      setReviewState("Your review has been saved.");
-      reloadReviews();
-      reload();
-    } catch (err) {
-      setReviewState(err.message ?? "Could not save the review.");
-    }
-  };
 
   return (
     <div className="product-detail-section">
       <div className="detail-container">
         <div className="detail-image-wrapper">
           <div className="main-image-box">
-            <img src={gallery[0]} alt={product.name} className="main-image" />
-            {discountPercent > 0 && (
-              <span className="main-image-discount">-{discountPercent}%</span>
-            )}
+            <img
+              src={product.image}
+              alt={product.name}
+              className="main-image"
+            />
           </div>
           <div className="thumbnail-gallery">
-            {Array.from({ length: 4 }, (_, i) => (
-              <img
-                key={i}
-                src={gallery[i % gallery.length]}
-                alt={`${product.name} view ${i + 1}`}
-                className={`thumb-image ${i === 0 ? "active" : ""}`}
-              />
-            ))}
+            <img
+              src={product.image}
+              alt="thumb1"
+              className="thumb-image active"
+            />
+            <img src={product.image} alt="thumb2" className="thumb-image" />
+            <img src={product.image} alt="thumb3" className="thumb-image" />
+            <img src={product.image} alt="thumb4" className="thumb-image" />
           </div>
         </div>
         <div className="detail-info-wrapper">
           <div className="rating-section">
             <div className="stars-group">
-              {Array.from({ length: 5 }, (_, i) => (
-                <AiFillStar
-                  key={i}
-                  className="star-icon"
-                  style={{
-                    opacity: i < Math.round(product.rating) ? 1 : 0.25,
-                  }}
-                />
-              ))}
+              <AiFillStar className="star-icon" />
+              <AiFillStar className="star-icon" />
+              <AiFillStar className="star-icon" />
+              <AiFillStar className="star-icon" />
+              <AiFillStar className="star-icon" />
             </div>
             <span className="rating-text">
-              {Number(product.rating).toFixed(1)} Star Rating (
-              {product.reviewCount.toLocaleString("en-US")} User feedback)
+              4.7 Star Rating (21,671 User feedback)
             </span>
           </div>
           <h1 className="product-title">{product.name}</h1>
           <div className="info-grid">
             <div className="info-item">
               <span className="info-label">Sku:</span>
-              <span className="info-value">{product.sku || "-"}</span>
+              <span className="info-value">A264671</span>
             </div>
             <div className="info-item">
               <span className="info-label">Availability:</span>
-              <span
-                className={`info-value ${product.stock > 0 ? "in-stock" : "out-stock"}`}
-              >
-                {product.stock > 0 ? `In Stock (${product.stock})` : "Out of Stock"}
-              </span>
+              <span className="info-value in-stock">In Stock</span>
             </div>
             <div className="info-item">
               <span className="info-label">Brand:</span>
-              <span className="info-value">{product.brand || "-"}</span>
+              <span className="info-value">Brand Name</span>
             </div>
             <div className="info-item">
               <span className="info-label">Category:</span>
@@ -155,16 +93,15 @@ function ProductDetail() {
           </div>
           <div className="price-section">
             <div className="price-main">
-              <span className="price-current">{formatPrice(product.price)}</span>
+              <span className="price-current">{product.price}</span>
               {product.oldPrice && (
-                <span className="price-old">{formatPrice(product.oldPrice)}</span>
+                <>
+                  <span className="price-old">{product.oldPrice}</span>
+                </>
               )}
             </div>
             <p className="price-note">
-              or Get it for{" "}
-              <span className="installment">
-                {formatPrice((product.price * 12) / 12)} x 12 months
-              </span>
+              or Get it for <span className="installment">Rs 90,0000</span>
             </p>
           </div>
 
@@ -175,12 +112,10 @@ function ProductDetail() {
                 <button
                   className={`${color === 0 ? "color-btn active" : "color-btn"}`}
                   onClick={() => setColor(0)}
-                  aria-label="Color option 1"
                 ></button>
                 <button
                   className={`${color === 1 ? "color-btn2 active" : "color-btn2"}`}
                   onClick={() => setColor(1)}
-                  aria-label="Color option 2"
                 ></button>
               </div>
             </div>
@@ -225,10 +160,7 @@ function ProductDetail() {
           </div>
           <div className="action-section">
             <div className="quantity-box">
-              <button
-                className="qty-btn"
-                onClick={() => setQty((q) => Math.max(1, q - 1))}
-              >
+              <button className="qty-btn" onClick={() => setQty(Math.max(1, qty - 1))}>
                 -
               </button>
               <input
@@ -237,37 +169,22 @@ function ProductDetail() {
                 className="qty-input"
                 readOnly
               />
-              <button
-                className="qty-btn"
-                onClick={() => setQty((q) => q + 1)}
-                disabled={qty >= product.stock}
-              >
+              <button className="qty-btn" onClick={() => setQty(qty + 1)}>
                 +
               </button>
             </div>
 
-            <button
-              className="btn-get-deal"
-              onClick={() => addItem(product, qty)}
-              disabled={product.stock === 0}
-            >
+            <button className="btn-get-deal" onClick={() => addToCart(product)}>
               <span>
                 <FaTag />
               </span>{" "}
-              GET DEAL ({formatPrice(product.price)})
+              GET DEAL ({product.price})
             </button>
-            <button
-              className="btn-add-cart"
-              onClick={() => addItem(product, qty)}
-              disabled={product.stock === 0}
-            >
+            <button className="btn-add-cart" onClick={() => addToCart(product)}>
               <FiShoppingCart /> ADD
             </button>
-            <button
-              className={`btn-add-cart like-btn ${has(product) ? "active" : ""}`}
-              onClick={() => toggle(product)}
-            >
-              <FiHeart /> {has(product) ? "LIKED" : "LIKE"}
+            <button className="btn-add-cart like-btn" onClick={() => addLike(product)}>
+              <FiHeart /> LIKE
             </button>
           </div>
         </div>
@@ -294,7 +211,23 @@ function ProductDetail() {
             <div className="tab-pane">
               <div className="description-col">
                 <h3>Description</h3>
-                <p>{product.description}</p>
+                <p>
+                  THE MOST POWERFUL MACBOOK PRO EVER IS HERE. WITH THE
+                  BLAZING-FAST M1 PRO OR M1 MAX CHIP – THE FIRST APPLE SILICON
+                  DESIGNED FOR PROS – YOU GET GROUNDBREAKING PERFORMANCE AND
+                  AMAZING BATTERY LIFE. ADD TO THAT A STUNNING LIQUID RETINA XDR
+                  DISPLAY, THE BEST CAMERA AND AUDIO EVER IN A MAC NOTEBOOK, AND
+                  ALL THE PORTS YOU NEED. THE FIRST NOTEBOOK OF ITS KIND, THIS
+                  MACBOOK PRO IS A BEAST. M1 PRO TAKES THE EXCEPTIONAL
+                  PERFORMANCE OF THE M1 ARCHITECTURE TO A WHOLE NEW LEVEL FOR
+                  PRO USERS.
+                </p>
+                <p>
+                  EVEN THE MOST AMBITIOUS PROJECTS ARE EASILY HANDLED WITH UP
+                  TO 10 CPU CORES, UP TO 16 GPU CORES, A 16-CORE NEURAL ENGINE,
+                  AND DEDICATED ENCODE AND DECODE MEDIA ENGINES THAT SUPPORT
+                  H.264, HEVC, AND PRORES CODECS.
+                </p>
               </div>
               <div className="feature-col">
                 <h3>Feature</h3>
@@ -344,8 +277,6 @@ function ProductDetail() {
                   <br />
                   Category: {product.category || "Electronics Devices"}
                   <br />
-                  Brand: {product.brand || "-"}
-                  <br />
                   Warranty: 1 Year Manufacturer Warranty
                   <br />
                   Country of Origin: USA
@@ -372,75 +303,18 @@ function ProductDetail() {
             </div>
           )}
           {activeTab === 3 && (
-            <div className="tab-pane review-pane">
+            <div className="tab-pane">
               <div className="description-col">
                 <h3>Customer Reviews</h3>
-                {(reviews ?? []).length === 0 && (
-                  <p>No written reviews yet. Be the first to review this product.</p>
-                )}
-                {(reviews ?? []).map((r) => (
-                  <div className="review-item" key={r.id}>
-                    <div className="review-item-head">
-                      <strong>{r.user_name}</strong>
-                      <span className="review-item-stars">
-                        {"★".repeat(r.rating)}
-                        {"☆".repeat(5 - r.rating)}
-                      </span>
-                    </div>
-                    <p>{r.comment}</p>
-                    <small>
-                      {new Date(r.created_at).toLocaleDateString("en-GB")}
-                    </small>
-                  </div>
-                ))}
-              </div>
-              <div className="review-form-col">
-                <h3>Write a review</h3>
-                {user ? (
-                  <form className="review-form" onSubmit={submitReview}>
-                    <label className="account-label" htmlFor="review-rating">
-                      Rating
-                    </label>
-                    <select
-                      id="review-rating"
-                      className="size-select"
-                      value={reviewRating}
-                      onChange={(e) => setReviewRating(Number(e.target.value))}
-                    >
-                      {[5, 4, 3, 2, 1].map((n) => (
-                        <option key={n} value={n}>
-                          {n} star{n > 1 ? "s" : ""}
-                        </option>
-                      ))}
-                    </select>
-                    <label className="account-label" htmlFor="review-comment">
-                      Your review
-                    </label>
-                    <textarea
-                      id="review-comment"
-                      className="account-input review-textarea"
-                      value={reviewText}
-                      onChange={(e) => setReviewText(e.target.value)}
-                      required
-                    />
-                    <button type="submit" className="account-submit-btn">
-                      POST REVIEW
-                    </button>
-                    {reviewState && <p className="review-state">{reviewState}</p>}
-                  </form>
-                ) : (
-                  <p>
-                    <Link to="/account" className="not-found-btn">
-                      Sign in to write a review
-                    </Link>
-                  </p>
-                )}
+                <p>★★★★★ Excellent product! Great quality and fast shipping.</p>
+                <p>★★★★☆ Very good value for money. Recommended.</p>
+                <p>★★★★★ The best purchase I have made this year!</p>
               </div>
             </div>
           )}
         </div>
       </div>
-      <ProductCatalog />
+      <ProductCatalog addLike={addLike} addToCart={addToCart} />
     </div>
   );
 }

@@ -2,33 +2,44 @@ import { Link } from "react-router-dom";
 import {
   FiArrowRight,
   FiHeart,
-  FiRefreshCw,
-  FiSearch,
-  FiShield,
   FiShoppingCart,
   FiTruck,
+  FiShield,
+  FiRefreshCw,
   FiHeadphones,
+  FiSearch,
 } from "react-icons/fi";
-
-import { ErrorBox, Loader, Stars } from "../../components/common/ui";
-import { useCart } from "../../context/cart-context";
-import { useWishlist } from "../../context/wishlist-context";
-import { useAsync } from "../../hooks/useAsync";
-import { categoryIcon } from "../../lib/categoryIcons";
-import { fetchCategoriesWithCounts, fetchProducts } from "../../lib/products";
-import { formatPriceShort } from "../../lib/supabase";
+import {
+  FaLaptop,
+  FaMobileAlt,
+  FaHeadphones,
+  FaCamera,
+  FaGamepad,
+  FaClock,
+  FaTshirt,
+  FaGem,
+} from "react-icons/fa";
+import {
+  AiFillStar,
+  AiOutlineStar,
+} from "react-icons/ai";
+import { shopProductsData } from "../../mock";
 import "./Shop.css";
 
-function Shop() {
-  const { addItem } = useCart();
-  const { toggle, has } = useWishlist();
+const categories = [
+  { id: 1, name: "Computer & Laptop", icon: <FaLaptop />, count: 120 },
+  { id: 2, name: "SmartPhone", icon: <FaMobileAlt />, count: 85 },
+  { id: 3, name: "Headphones", icon: <FaHeadphones />, count: 64 },
+  { id: 4, name: "Camera & Photo", icon: <FaCamera />, count: 43 },
+  { id: 5, name: "Gaming", icon: <FaGamepad />, count: 78 },
+  { id: 6, name: "TV & Homes", icon: <FaClock />, count: 56 },
+  { id: 7, name: "Fashion", icon: <FaTshirt />, count: 92 },
+  { id: 8, name: "Jewelry", icon: <FaGem />, count: 37 },
+];
 
-  const categories = useAsync(fetchCategoriesWithCounts, []);
-  const products = useAsync(() => fetchProducts({ sort: "new" }), []);
+const shopProducts = shopProductsData;
 
-  const list = products.data ?? [];
-  const total = list.length;
-
+function Shop({ addLike, addToCart }) {
   return (
     <div className="shop-page">
       <div className="shop-hero">
@@ -43,7 +54,7 @@ function Shop() {
             <div className="stat-item">
               <FiShoppingCart className="stat-icon" />
               <div>
-                <span className="stat-num">{total}+</span>
+                <span className="stat-num">10K+</span>
                 <span className="stat-label">Products</span>
               </div>
             </div>
@@ -110,27 +121,18 @@ function Shop() {
             View All <FiArrowRight />
           </Link>
         </div>
-        {categories.loading && <Loader label="Loading categories..." />}
-        {categories.error && (
-          <ErrorBox error={categories.error} onRetry={categories.reload} />
-        )}
         <div className="categories-grid">
-          {(categories.data ?? []).map((cat) => {
-            const Icon = categoryIcon(cat.icon);
-            return (
-              <Link
-                to={`/products?category=${encodeURIComponent(cat.slug)}`}
-                key={cat.slug}
-                className="category-card"
-              >
-                <div className="category-icon">
-                  <Icon />
-                </div>
-                <h3 className="category-name">{cat.name}</h3>
-                <span className="category-count">{cat.count} items</span>
-              </Link>
-            );
-          })}
+          {categories.map((cat) => (
+            <Link
+              to={`/products?category=${encodeURIComponent(cat.name)}`}
+              key={cat.id}
+              className="category-card"
+            >
+              <div className="category-icon">{cat.icon}</div>
+              <h3 className="category-name">{cat.name}</h3>
+              <span className="category-count">{cat.count} items</span>
+            </Link>
+          ))}
         </div>
       </div>
 
@@ -141,28 +143,23 @@ function Shop() {
             View All <FiArrowRight />
           </Link>
         </div>
-        {products.loading && <Loader label="Loading products..." />}
-        {products.error && (
-          <ErrorBox error={products.error} onRetry={products.reload} />
-        )}
         <div className="products-grid-shop">
-          {list.map((product) => (
+          {shopProducts.map((product) => (
             <div key={product.id} className="shop-product-card">
               <div className="shop-product-image">
                 <img src={product.image} alt={product.name} />
                 <div className="shop-product-overlay">
                   <button
-                    className={`overlay-shop-btn ${has(product) ? "active" : ""}`}
-                    onClick={() => toggle(product)}
+                    className="overlay-shop-btn"
+                    onClick={() => addLike(product)}
                     title="Add to Wishlist"
                   >
                     <FiHeart />
                   </button>
                   <button
                     className="overlay-shop-btn"
-                    onClick={() => addItem(product)}
+                    onClick={() => addToCart(product)}
                     title="Add to Cart"
-                    disabled={product.stock === 0}
                   >
                     <FiShoppingCart />
                   </button>
@@ -175,19 +172,25 @@ function Shop() {
               </div>
               <div className="shop-product-info">
                 <div className="shop-product-rating">
-                  <Stars value={product.rating} className="stars-row" />
-                  <span className="review-count">({product.reviewCount})</span>
+                  <div className="stars-row">
+                    {Array.from({ length: 5 }, (_, i) => (
+                      <span key={i} className="star-wrapper">
+                        {i < Math.floor(product.rating) ? (
+                          <AiFillStar className="star-filled" />
+                        ) : (
+                          <AiOutlineStar className="star-empty" />
+                        )}
+                      </span>
+                    ))}
+                  </div>
+                  <span className="review-count">({product.reviews})</span>
                 </div>
                 <h3 className="shop-product-name">{product.name}</h3>
                 <div className="shop-product-price">
                   {product.oldPrice && (
-                    <span className="shop-old-price">
-                      {formatPriceShort(product.oldPrice)}
-                    </span>
+                    <span className="shop-old-price">{product.oldPrice}</span>
                   )}
-                  <span className="shop-current-price">
-                    {formatPriceShort(product.price)}
-                  </span>
+                  <span className="shop-current-price">{product.price}</span>
                 </div>
               </div>
             </div>

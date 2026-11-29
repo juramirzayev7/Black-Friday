@@ -19,20 +19,13 @@ import { useState } from "react";
 import navLogo1 from "../../assets/Black.svg";
 import navlogo from "../../assets/Logo (3).svg";
 
-import { useCart } from "../../context/cart-context";
-import { useWishlist } from "../../context/wishlist-context";
-import { useAuth } from "../../context/auth-context";
 import "./Navbar.css";
 
-function Navbar() {
+function Navbar({ likeCount = 0, cartCount = 0 }) {
   const navigate = useNavigate();
   const [searchText, setSearchText] = useState("");
   const [language, setLanguage] = useState("Eng");
   const [currency, setCurrency] = useState("USD");
-
-  const { count: cartCount } = useCart();
-  const { count: likeCount } = useWishlist();
-  const { displayName, isAuthenticated } = useAuth();
 
   const handleSearch = (e) => {
     if (e.key === "Enter" && searchText.trim()) {
@@ -133,7 +126,7 @@ function Navbar() {
             {likeCount > 0 && <span className="badge">{likeCount}</span>}
           </button>
           <button className="icon-btn">
-            <Link to={isAuthenticated ? "/orders" : "/account"} title={displayName}>
+            <Link to={"/account"}>
               <AiOutlineUser />
             </Link>
           </button>
@@ -154,19 +147,11 @@ function Navbar() {
             </Link>
           </li>
           <li className="nav-item">
-            <Link to="/compare" className="nav-link">
+            <Link to={"/compare"} className="nav-link">
               <GrPowerCycle className="nav-icon" />
               <span>Compare</span>
             </Link>
           </li>
-          {isAuthenticated && (
-            <li className="nav-item">
-              <Link to="/orders" className="nav-link">
-                <PiShoppingCartSimpleBold className="nav-icon" />
-                <span>My Orders</span>
-              </Link>
-            </li>
-          )}
           <li className="nav-item">
             <Link to={"/help"} className="nav-link">
               <PiHeadphonesLight className="nav-icon" />

@@ -10,17 +10,17 @@ import ShopWithCategories from "../../components/shop/ShopWithCategories";
 import SubscribeSection from "../../components/subscribeSec/SubscribeSection";
 import "./Home.css";
 
-const Home = () => {
+const Home = ({ addLike, addToCart }) => {
   return (
     <div className="home">
       <Banner />
       <Features />
-      <BestDeals />
+      <BestDeals addLike={addLike} addToCart={addToCart} />
       <ShopWithCategories />
-      <FeaturedProducts />
+      <FeaturedProducts addLike={addLike} addToCart={addToCart} />
       <DualPromoBanners />
       <MacbookPromoBanner />
-      <ProductListsGrid />
+      <ProductListsGrid addLike={addLike} addToCart={addToCart} />
       <LatestNews />
       <SubscribeSection />
     </div>
