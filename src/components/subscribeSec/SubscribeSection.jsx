@@ -2,17 +2,27 @@ import { FaArrowRightLong } from "react-icons/fa6";
 import { useState } from "react";
 import fr from "../../assets/Frame (1).svg";
 import gr from "../../assets/Group.svg";
+import { subscribeToNewsletter } from "../../lib/support";
 import "./SubscribeSection.css";
 
 export default function SubscribeSection() {
   const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
+  const [status, setStatus] = useState(null); // 'done' | error message
+  const [busy, setBusy] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (email.trim()) {
-      setSubscribed(true);
+    if (!email.trim() || busy) return;
+    setBusy(true);
+    setStatus(null);
+    try {
+      await subscribeToNewsletter(email);
+      setStatus("done");
       setEmail("");
+    } catch (err) {
+      setStatus(err.message ?? "Something went wrong. Please try again.");
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -24,7 +34,7 @@ export default function SubscribeSection() {
         et cursus. Donec non quam urna. Quisque vitae porta ipsum.
       </p>
 
-      {subscribed ? (
+      {status === "done" ? (
         <p className="subscribe-success">Thank you for subscribing!</p>
       ) : (
         <form className="subscribe-form-box" onSubmit={handleSubmit}>
@@ -36,10 +46,14 @@ export default function SubscribeSection() {
             onChange={(e) => setEmail(e.target.value)}
             required
           />
-          <button type="submit" className="subscribe-btn">
-            SUBSCRIBE <FaArrowRightLong />
+          <button type="submit" className="subscribe-btn" disabled={busy}>
+            {busy ? "PLEASE WAIT" : "SUBSCRIBE"} <FaArrowRightLong />
           </button>
         </form>
+      )}
+
+      {status && status !== "done" && (
+        <p className="subscribe-error">{status}</p>
       )}
 
       <div className="brands-row">

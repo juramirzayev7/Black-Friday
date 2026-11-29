@@ -6,41 +6,41 @@ import {
   FiMapPin,
   FiMessageSquare,
 } from "react-icons/fi";
+import { Link } from "react-router-dom";
+
+import { ErrorBox, Loader } from "../../components/common/ui";
+import { useAuth } from "../../context/auth-context";
+import { useAsync } from "../../hooks/useAsync";
+import { fetchFaqs, sendSupportMessage } from "../../lib/support";
 import "./Help.css";
 
-const faqs = [
-  {
-    q: "How do I place an order?",
-    a: "Simply browse our products, add items to your cart and proceed to checkout. You will receive an email confirmation once your order is placed.",
-  },
-  {
-    q: "What payment methods do you accept?",
-    a: "We accept major credit cards, PayPal, and bank transfers. All transactions are securely processed.",
-  },
-  {
-    q: "How long does shipping take?",
-    a: "Standard shipping takes 3-7 business days. Express shipping is available for faster delivery within 1-3 business days.",
-  },
-  {
-    q: "Can I return a product?",
-    a: "Yes! We offer a 30-day return policy. If you are not satisfied with your purchase, you can return it within 30 days for a full refund.",
-  },
-  {
-    q: "How do I track my order?",
-    a: "Once your order ships, you will receive a tracking number via email that you can use to track your package.",
-  },
-];
-
 function Help() {
+  const { user } = useAuth();
   const [openIdx, setOpenIdx] = useState(0);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState(null);
 
-  const handleSubmit = (e) => {
+  const { data, loading, error: faqError, reload } = useAsync(fetchFaqs, []);
+  const faqs = data ?? [];
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (name && email && message) setSent(true);
+    if (busy) return;
+    setBusy(true);
+    setError(null);
+    try {
+      await sendSupportMessage({ userId: user?.id, name, email, message });
+      setSent(true);
+      setMessage("");
+    } catch (err) {
+      setError(err.message ?? "Could not send your message.");
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -55,18 +55,18 @@ function Help() {
       <div className="help-layout">
         <div className="help-faq-side">
           <h2 className="help-section-title">Frequently Asked Questions</h2>
+          {loading && <Loader label="Loading FAQs..." />}
+          {faqError && <ErrorBox error={faqError} onRetry={reload} />}
           <div className="faq-list">
             {faqs.map((faq, i) => (
-              <div className="faq-item" key={i}>
+              <div className="faq-item" key={faq.id ?? i}>
                 <button
                   className={`faq-question ${openIdx === i ? "active" : ""}`}
                   onClick={() => setOpenIdx(openIdx === i ? -1 : i)}
                 >
-                  {faq.q} <FiChevronDown className="faq-icon" />
+                  {faq.question} <FiChevronDown className="faq-icon" />
                 </button>
-                {openIdx === i && (
-                  <div className="faq-answer">{faq.a}</div>
-                )}
+                {openIdx === i && <div className="faq-answer">{faq.answer}</div>}
               </div>
             ))}
           </div>
@@ -79,6 +79,13 @@ function Help() {
               <FiMessageSquare className="help-success-icon" />
               <h3>Message Sent!</h3>
               <p>Thank you {name}! Our support team will contact you shortly.</p>
+              <button
+                type="button"
+                className="help-submit-btn"
+                onClick={() => setSent(false)}
+              >
+                SEND ANOTHER
+              </button>
             </div>
           ) : (
             <form className="help-form" onSubmit={handleSubmit}>
@@ -88,6 +95,7 @@ function Help() {
                 className="help-input"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
+                required
               />
               <input
                 type="email"
@@ -95,16 +103,25 @@ function Help() {
                 className="help-input"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                required
               />
               <textarea
                 placeholder="How can we help you?"
                 className="help-textarea"
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
+                required
               />
-              <button type="submit" className="help-submit-btn">
-                SEND MESSAGE
+              {error && <p className="help-error">{error}</p>}
+              <button type="submit" className="help-submit-btn" disabled={busy}>
+                {busy ? "SENDING..." : "SEND MESSAGE"}
               </button>
+              {!user && (
+                <p className="help-guest-note">
+                  <Link to="/account">Sign in</Link> to keep a history of your
+                  support requests.
+                </p>
+              )}
             </form>
           )}
 

@@ -1,94 +1,147 @@
 import { Link, useSearchParams } from "react-router-dom";
 import { FiHeart, FiShoppingCart } from "react-icons/fi";
-import { allProducts } from "../../mock";
-import boot from "../../assets/boot.png";
-import img1 from "../../assets/image 94.svg";
-import img4 from "../../assets/image 95.svg";
-import img3 from "../../assets/image 97.svg";
-import img5 from "../../assets/image 98.svg";
-import img2 from "../../assets/image 99.svg";
+
+import { ErrorBox, Loader, Stars } from "../../components/common/ui";
+import { useCart } from "../../context/cart-context";
+import { useWishlist } from "../../context/wishlist-context";
+import { useAsync } from "../../hooks/useAsync";
+import { fetchProducts } from "../../lib/products";
+import { formatPriceShort } from "../../lib/supabase";
 import "./ProductGrid.css";
 
-const productItems = [
-  { id: 101, name: "ZARA Suit Blazer Midnight Black Cotton", image: img1, price: "₹125", category: "Fashion" },
-  { id: 102, name: "ZARA Black SunGlasses Anti Dust Resistant", image: img2, price: "₹125", category: "Accessories" },
-  { id: 103, name: "Black Boots with Glossy Finishing Travel", image: boot, price: "₹125", category: "Fashion" },
-  { id: 104, name: "ZARA Suit Blazer Midnight Black Cotton", image: img3, price: "₹125", category: "Fashion" },
-  { id: 105, name: "ZARA Black SunGlasses Anti Dust Resistant", image: img4, price: "₹125", category: "Accessories" },
-  { id: 106, name: "Black Boots with Glossy Finishing Travel", image: img5, price: "₹125", category: "Fashion" },
-  { id: 107, name: "ZARA Suit Blazer Midnight Black Cotton", image: img1, price: "₹125", category: "Fashion" },
-  { id: 108, name: "ZARA Black SunGlasses Anti Dust Resistant", image: img2, price: "₹125", category: "Accessories" },
-  { id: 109, name: "Black Boots with Glossy Finishing Travel", image: boot, price: "₹125", category: "Fashion" },
-  { id: 110, name: "ZARA Suit Blazer Midnight Black Cotton", image: img3, price: "₹125", category: "Fashion" },
-  { id: 111, name: "ZARA Black SunGlasses Anti Dust Resistant", image: img4, price: "₹125", category: "Accessories" },
-  { id: 112, name: "Black Boots with Glossy Finishing Travel", image: img5, price: "₹125", category: "Fashion" },
+const SORTS = [
+  { value: "new", label: "Newest" },
+  { value: "price_asc", label: "Price: low to high" },
+  { value: "price_desc", label: "Price: high to low" },
+  { value: "rating", label: "Top rated" },
 ];
 
-function ProductCatalog({ addLike, addToCart }) {
-  const [searchParams] = useSearchParams();
-  const search = (searchParams.get("search") || "").toLowerCase();
-  const category = searchParams.get("category") || "";
+function ProductCatalog() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const { addItem } = useCart();
+  const { toggle, has } = useWishlist();
+
+  const search = searchParams.get("search") ?? "";
+  const category = searchParams.get("category") ?? "";
+  const sort = searchParams.get("sort") ?? "new";
+
+  const { data, loading, error, reload } = useAsync(
+    () => fetchProducts({ search, category, sort }),
+    [search, category, sort],
+  );
+
+  const products = data ?? [];
   const isFiltering = Boolean(search || category);
 
-  const source = isFiltering ? allProducts : productItems;
-
-  const normalize = (str) => str.toLowerCase().replace(/[^a-z0-9]/g, "");
-
-  const filtered = source.filter((item) => {
-    const matchesSearch =
-      !search || item.name.toLowerCase().includes(search);
-    const catKey = normalize(item.category || "");
-    const categoryKey = normalize(category);
-    const matchesCategory =
-      !category ||
-      catKey === categoryKey ||
-      catKey.includes(categoryKey) ||
-      categoryKey.includes(catKey);
-    return matchesSearch && matchesCategory;
-  });
+  const setSort = (value) => {
+    const next = new URLSearchParams(searchParams);
+    next.set("sort", value);
+    setSearchParams(next);
+  };
 
   return (
     <div className="shop-catalog-section">
       <div className="shop-catalog-heading">
-        <h2>{category || (search ? `Search results for "${search}"` : "All Products")}</h2>
-        {filtered.length === 0 && (
-          <p className="shop-catalog-empty">
-            No products found.{" "}
-            <Link to="/products" className="shop-catalog-empty-link">
-              Browse all products
-            </Link>
-          </p>
-        )}
+        <div>
+          <h2>
+            {category ||
+              (search ? `Search results for "${search}"` : "All Products")}
+          </h2>
+          {!loading && !error && (
+            <p className="shop-catalog-count-inline">
+              {products.length} product{products.length === 1 ? "" : "s"} found
+            </p>
+          )}
+        </div>
+        <div className="shop-catalog-toolbar">
+          <label className="shop-sort-label" htmlFor="sort">
+            Sort by
+          </label>
+          <select
+            id="sort"
+            className="shop-sort-select"
+            value={sort}
+            onChange={(e) => setSort(e.target.value)}
+          >
+            {SORTS.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
+
+      {loading && <Loader label="Loading products..." />}
+      {error && <ErrorBox error={error} onRetry={reload} />}
+
+      {!loading && !error && products.length === 0 && (
+        <p className="shop-catalog-empty">
+          No products found.{" "}
+          <Link to="/products" className="shop-catalog-empty-link">
+            Browse all products
+          </Link>
+        </p>
+      )}
+
       <div className="shop-catalog-layout">
-        {filtered.map((item) => (
+        {products.map((item) => (
           <div key={item.id} className="shop-catalog-item">
             <div className="shop-catalog-media">
-              <img
-                src={item.image}
-                alt={item.name}
-                className="shop-catalog-pic"
-              />
+              <Link to={`/product/${item.id}`}>
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  className="shop-catalog-pic"
+                />
+              </Link>
+              {item.stock === 0 && (
+                <span className="shop-catalog-stock">Out of stock</span>
+              )}
             </div>
             <div className="shop-catalog-details">
-              <h3 className="shop-catalog-name">{item.name}</h3>
+              <h3 className="shop-catalog-name">
+                <Link to={`/product/${item.id}`}>{item.name}</Link>
+              </h3>
               <div className="shop-catalog-review">
-                <span className="shop-catalog-stars">★★★★★</span>
-                <span className="shop-catalog-count">4.7 (21,671 Ratings)</span>
+                <Stars value={item.rating} className="shop-catalog-stars" />
+                <span className="shop-catalog-count">
+                  {Number(item.rating).toFixed(1)} ({item.reviewCount} ratings)
+                </span>
+              </div>
+              <div className="shop-catalog-price-row">
+                {item.oldPrice && (
+                  <span className="shop-catalog-old-price">
+                    {formatPriceShort(item.oldPrice)}
+                  </span>
+                )}
+                <span className="shop-catalog-price">
+                  {formatPriceShort(item.price)}
+                </span>
               </div>
               <div className="shop-catalog-actions">
-                {addLike && (
-                  <button className="shop-catalog-like-btn" onClick={() => addLike(item)}>
-                    <FiHeart /> Like
-                  </button>
-                )}
+                <button
+                  className={`shop-catalog-like-btn ${has(item) ? "active" : ""}`}
+                  onClick={() => toggle(item)}
+                >
+                  <FiHeart /> {has(item) ? "Liked" : "Like"}
+                </button>
                 <button
                   className="shop-catalog-action-btn"
-                  onClick={() => addToCart && addToCart(item)}
+                  onClick={() => addItem(item)}
+                  disabled={item.stock === 0}
                 >
-                  <FiShoppingCart /> BUY NOW - {item.price}
+                  <FiShoppingCart /> BUY NOW - {formatPriceShort(item.price)}
                 </button>
               </div>
+              {!isFiltering && item.category && (
+                <Link
+                  to={`/products?category=${encodeURIComponent(item.categorySlug)}`}
+                  className="shop-catalog-cat-link"
+                >
+                  {item.category}
+                </Link>
+              )}
             </div>
           </div>
         ))}

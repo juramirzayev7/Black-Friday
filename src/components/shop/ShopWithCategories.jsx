@@ -1,31 +1,32 @@
 import { Link } from "react-router-dom";
-import komp1 from "../../assets/Image (16).svg";
-import phone from "../../assets/Image (17).svg";
-import naushnik from "../../assets/Image (18).svg";
-import accer from "../../assets/Image (19).svg";
-import camera from "../../assets/Image (20).svg";
-import tv from "../../assets/Image (21).svg";
+
+import { ErrorBox, Loader } from "../common/ui";
+import { useAsync } from "../../hooks/useAsync";
+import { fetchCategoriesWithCounts } from "../../lib/products";
 import "./ShopWithCategories.css";
 
-const categories = [
-  { name: "Computer & Laptop", image: komp1 },
-  { name: "SmartPhone", image: phone },
-  { name: "Headphones", image: naushnik },
-  { name: "Accessories", image: accer },
-  { name: "Camera & Photo", image: camera },
-  { name: "TV & Homes", image: tv },
-];
+const LIMIT = 6;
 
 const ShopWithCategories = () => {
+  const { data, loading, error, reload } = useAsync(
+    () => fetchCategoriesWithCounts(),
+    [],
+  );
+
+  const categories = (data ?? []).filter((c) => c.image).slice(0, LIMIT);
+
+  if (loading) return <Loader label="Loading categories..." />;
+  if (error) return <ErrorBox error={error} onRetry={reload} />;
+
   return (
     <div className="cats-section">
       <h2 className="cats-title">Shop with Categorys</h2>
       <div className="cats-wrapper">
         {categories.map((cat) => (
           <Link
-            to={`/products?category=${encodeURIComponent(cat.name)}`}
+            to={`/products?category=${encodeURIComponent(cat.slug)}`}
             className="cat-card"
-            key={cat.name}
+            key={cat.slug}
           >
             <div className="cat-image-box">
               <img src={cat.image} alt={cat.name} className="cat-img" />
